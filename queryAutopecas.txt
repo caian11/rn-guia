@@ -1,0 +1,17 @@
+// Ajuste o nome do arquivo aqui:
+LOAD CSV FROM 'file:///ncmsAutopecas.csv' AS row
+
+// row é uma lista com as colunas daquela linha.
+// Este trecho funciona para:
+// - múltiplas linhas de 1 coluna
+// - 1 linha com muitas colunas
+// - ou mistura (vamos "achatar" tudo)
+WITH [x IN row WHERE x IS NOT NULL AND x <> ''] AS cols
+UNWIND cols AS p
+WITH collect(replace(p, '"', '')) AS prefixes
+
+MATCH (nf:Nfe)-[:CONTEM]->(i:ItemNfe)
+WHERE nf.modelo = '55'              // troque para 55 se o campo for numérico
+  AND any(pref IN prefixes WHERE toString(i.ncm) STARTS WITH pref)
+RETURN i;
+
