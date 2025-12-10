@@ -20,7 +20,6 @@ export default function TopicListScreen({ topics, onSelectTopic }) {
                     <Text style={styles.chipText}>⚡ Comece de qualquer tema</Text>
                 </View>
             </View>
-
             <FlatList
                 data={topics}
                 keyExtractor={(item) => item.id}
